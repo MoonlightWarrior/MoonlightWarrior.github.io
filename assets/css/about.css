@@ -211,10 +211,13 @@
 .mas3-level { background-color: #2b5c8a; color: #fff; }
 .mas4-level { background-color: #14416b; color: #fff; }
 .mas5-level { background-color: #0a2845; color: #fff; }
+.ai5-level { background-color: #b8455f; color: #fff; }
+.ai7-level { background-color: #7a2740; color: #fff; }
 
 .breadth, .business, .science,
 .cs1-level, .cs2-level, .cs3-level, .cs4-level, .cs5-level,
-.mas1-level, .mas2-level, .mas3-level, .mas4-level, .mas5-level {
+.mas1-level, .mas2-level, .mas3-level, .mas4-level, .mas5-level,
+.ai5-level, .ai7-level {
   display: block;
   width: 96px;
   padding: 7px 4px;
@@ -379,6 +382,7 @@
 
 .dot-cs      { background-color: #8e4a98; }
 .dot-mas     { background-color: #2b5c8a; }
+.dot-ai      { background-color: #b8455f; }
 .dot-science { background-color: #2f86d4; }
 .dot-breadth { background-color: #2f9e63; }
 
