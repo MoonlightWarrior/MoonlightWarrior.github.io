@@ -56,7 +56,7 @@
 - term: "2026 Autumn"
   courses:
     - { code: "CS30300",  name: "운영체제 및 실험",     class: "cs3-level" }
-    - { code: "AI50600",  name: "인공지능을 위한 최적화", class: "ai5-level" }
     - { code: "AI70100",  name: "베이지안 기계학습",     class: "ai7-level" }
     - { code: "MAS40041", name: "르베그적분론",         class: "mas4-level" }
+    - { code: "MAS49900", name: "최적운송, 편미분방정식, 기계학습", class: "mas4-level" }
     - { code: "MAS50050", name: "확률론",              class: "mas5-level" }
