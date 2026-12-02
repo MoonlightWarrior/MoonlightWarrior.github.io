@@ -21,7 +21,7 @@ toc: true
     </div>
     <div class="cv-links">
       <a class="cv-btn cv-btn-primary" href="https://github.com/moonlightwarrior" target="_blank" rel="noopener"><i class="fab fa-github"></i>GitHub</a>
-      <a class="cv-btn" href="https://moonlightwarrior.github.io/CVblog/" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i>Academic Page</a>
+      <a class="cv-btn" href="https://eclipser.dev/" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i>Academic Page</a>
       <a class="cv-btn" href="mailto:david.dabisu@gmail.com"><i class="fas fa-envelope"></i>Email</a>
       <a class="cv-btn" href="https://solved.ac/davidkim0" target="_blank" rel="noopener"><i class="fas fa-square-root-variable"></i>solved.ac</a>
       <a class="cv-btn" href="https://codeforces.com/profile/MoonlightWarrior" target="_blank" rel="noopener"><i class="fas fa-chart-line"></i>Codeforces</a>
@@ -124,6 +124,6 @@ PS를 꽤나 오래했고, 즐깁니다. 주로 수학/정수론 태그를 파�
 
 <div class="cv-links cv-contact">
   <a class="cv-btn" href="mailto:david.dabisu@gmail.com"><i class="fas fa-envelope"></i>david.dabisu@gmail.com</a>
-  <a class="cv-btn" href="https://moonlightwarrior.github.io/"><i class="fas fa-rss"></i>moonlightwarrior.github.io</a>
+  <a class="cv-btn" href="https://blog.eclipser.dev/"><i class="fas fa-rss"></i>blog.eclipser.dev</a>
   <a class="cv-btn" href="https://github.com/moonlightwarrior" target="_blank" rel="noopener"><i class="fab fa-github"></i>@moonlightwarrior</a>
 </div>
