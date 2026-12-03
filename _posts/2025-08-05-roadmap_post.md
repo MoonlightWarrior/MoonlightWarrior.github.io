@@ -11,7 +11,7 @@ image:
   alt: Roadmap for 2025 - Posts
 comments: true
 math: true
-published: true
+published: false
 lang: ko
 ---
 

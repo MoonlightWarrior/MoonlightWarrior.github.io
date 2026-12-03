@@ -8,7 +8,7 @@ tag: ['2026']
 description: 2월에 세운 계획, 반년 뒤인 지금은..?
 comments: true
 math: true
-published: true
+published: false
 lang: ko
 ---
 

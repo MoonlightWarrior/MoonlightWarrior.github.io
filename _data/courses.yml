@@ -1,6 +1,6 @@
 # Course history rendered by _includes/course-grid.html on the About page.
 # Each semester is a column; each course becomes a colored box.
-# `class` controls the color: cs1-level .. cs5-level, mas1-level .. mas5-level,
+# `class` controls the color: cs1-level .. cs5-level, mas1-level .. mas6-level,
 # ai5-level / ai7-level, or one of: breadth / science / business.
 # `tbd: true` appends a TBD placeholder under the listed courses (a semester with
 # no courses at all shows TBD on its own).
@@ -60,3 +60,8 @@
     - { code: "MAS40041", name: "르베그적분론",         class: "mas4-level" }
     - { code: "MAS49900", name: "최적운송, 편미분방정식, 기계학습", class: "mas4-level" }
     - { code: "MAS50050", name: "확률론",              class: "mas5-level" }
+
+- term: "2027 Spring"
+  courses:
+    - { code: "AI70800",  name: "베이지안 심층학습",     class: "ai7-level" }
+    - { code: "MAS60051", name: "확률과정론",           class: "mas6-level" }

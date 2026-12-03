@@ -211,12 +211,13 @@
 .mas3-level { background-color: #2b5c8a; color: #fff; }
 .mas4-level { background-color: #14416b; color: #fff; }
 .mas5-level { background-color: #0a2845; color: #fff; }
+.mas6-level { background-color: #061a2e; color: #fff; }
 .ai5-level { background-color: #b8455f; color: #fff; }
 .ai7-level { background-color: #7a2740; color: #fff; }
 
 .breadth, .business, .science,
 .cs1-level, .cs2-level, .cs3-level, .cs4-level, .cs5-level,
-.mas1-level, .mas2-level, .mas3-level, .mas4-level, .mas5-level,
+.mas1-level, .mas2-level, .mas3-level, .mas4-level, .mas5-level, .mas6-level,
 .ai5-level, .ai7-level {
   display: block;
   width: 96px;

@@ -15,7 +15,6 @@ toc: true
     <p class="cv-hero-tagline">Looking across the shorelines</p>
     <div class="cv-hero-chips">
       <span class="cv-chip"><i class="fas fa-graduation-cap"></i>KAIST CS &amp; Math</span>
-      <span class="cv-chip"><i class="fas fa-code"></i>PS / CP</span>
       <span class="cv-chip"><i class="fas fa-brain"></i>XAI · NLP · AI Theory</span>
       <span class="cv-chip"><i class="fas fa-music"></i>JPOP · HOYO-MiX</span>
     </div>
@@ -23,9 +22,7 @@ toc: true
       <a class="cv-btn cv-btn-primary" href="https://github.com/moonlightwarrior" target="_blank" rel="noopener"><i class="fab fa-github"></i>GitHub</a>
       <a class="cv-btn" href="https://eclipser.dev/" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i>Academic Page</a>
       <a class="cv-btn" href="mailto:david.dabisu@gmail.com"><i class="fas fa-envelope"></i>Email</a>
-      <a class="cv-btn" href="https://solved.ac/davidkim0" target="_blank" rel="noopener"><i class="fas fa-square-root-variable"></i>solved.ac</a>
       <a class="cv-btn" href="https://codeforces.com/profile/MoonlightWarrior" target="_blank" rel="noopener"><i class="fas fa-chart-line"></i>Codeforces</a>
-      <a class="cv-btn" href="https://atcoder.jp/users/Moonlight_" target="_blank" rel="noopener"><i class="fas fa-terminal"></i>AtCoder</a>
     </div>
   </div>
 </section>
@@ -53,33 +50,7 @@ toc: true
 
 ## Junior + Senior
 
-2027년경 공군이나 카투사로 군 복무를 다녀올 계획이라, 그 이후의 학기는 추후 이어서 업데이트할 예정입니다.
-
-# 🏹 PS&CP
-PS를 꽤나 오래했고, 즐깁니다. 주로 수학/정수론 태그를 파는 걸 좋아합니다. 
-
-[![Solved.ac프로필](https://mazassumnida.wtf/api/v2/generate_badge?boj=davidkim0)](https://solved.ac/davidkim0)
-
-<div class="cv-stats">
-  <a class="cv-stat-card" href="https://solved.ac/davidkim0" target="_blank" rel="noopener">
-    <div class="cv-stat-platform"><i class="fas fa-square-root-variable"></i>Baekjoon</div>
-    <div class="cv-stat-tier" id="baekjoon-tier">—</div>
-    <div class="cv-stat-meta">Rating <span id="baekjoon-rating">—</span> · <span id="baekjoon-solved">—</span> Solved</div>
-    <div class="cv-stat-note"><i class="fas fa-pen-ruler"></i>2024/2025 KSAAC 검수·출제</div>
-  </a>
-  <a class="cv-stat-card" href="https://codeforces.com/profile/MoonlightWarrior" target="_blank" rel="noopener">
-    <div class="cv-stat-platform"><i class="fas fa-chart-line"></i>Codeforces</div>
-    <div class="cv-stat-tier" id="codeforces-tier">—</div>
-    <div class="cv-stat-meta"><span id="codeforces-rating">—</span></div>
-  </a>
-  <a class="cv-stat-card" href="https://atcoder.jp/users/Moonlight_" target="_blank" rel="noopener">
-    <div class="cv-stat-platform"><i class="fas fa-terminal"></i>AtCoder</div>
-    <div class="cv-stat-tier" id="atcoder-tier">—</div>
-    <div class="cv-stat-meta"><span id="atcoder-rating">—</span></div>
-  </a>
-</div>
-
-<script src="{{ '/assets/js/about-stats.js' | relative_url }}" defer></script>
+2027년경 공군으로 군 복무를 다녀올 계획이라, 그 이후의 학기는 추후 이어서 업데이트할 예정입니다.
 
 # 🏆 Awards & Achievements
 
