@@ -80,7 +80,7 @@ toc: true
       <span class="cv-award-name">2026 UCPC 예선</span>
       <span class="cv-award-result">15th place</span>
     </div>
-    <div class="cv-award">
+    <div class="cv-award cv-award-bronze">
       <i class="fas fa-medal"></i>
       <span class="cv-award-name">2026 대학수학경시대회</span>
       <span class="cv-award-result bronze-shine">Bronze Medal</span>

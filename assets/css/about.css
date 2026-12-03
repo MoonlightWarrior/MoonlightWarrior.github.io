@@ -459,6 +459,7 @@
 }
 
 .cv-award > i.fa-medal { color: #d4a017; }
+.cv-award-bronze > i.fa-medal { color: #b87333; }
 
 .cv-award-name {
   flex: 1;
