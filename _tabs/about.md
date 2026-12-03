@@ -80,6 +80,11 @@ toc: true
       <span class="cv-award-name">2026 UCPC 예선</span>
       <span class="cv-award-result">15th place</span>
     </div>
+    <div class="cv-award">
+      <i class="fas fa-medal"></i>
+      <span class="cv-award-name">2026 대학수학경시대회</span>
+      <span class="cv-award-result bronze-shine">Bronze Medal</span>
+    </div>
     <div class="cv-award cv-award-ongoing">
       <i class="fas fa-hourglass-half"></i>
       <span class="cv-award-name">진행 중 — 목표: UCPC 본선, ICPC 등</span>
