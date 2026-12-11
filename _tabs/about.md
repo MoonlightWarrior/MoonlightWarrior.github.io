@@ -85,6 +85,11 @@ toc: true
       <span class="cv-award-name">2026 대학수학경시대회</span>
       <span class="cv-award-result bronze-shine">Bronze Medal</span>
     </div>
+    <div class="cv-award">
+      <i class="fas fa-trophy"></i>
+      <span class="cv-award-name">2026 Simon Marais Mathematics Competition (Pairs, East Division)</span>
+      <span class="cv-award-result">Joint 9th place</span>
+    </div>
     <div class="cv-award cv-award-ongoing">
       <i class="fas fa-hourglass-half"></i>
       <span class="cv-award-name">진행 중 — 목표: UCPC 본선, ICPC 등</span>
