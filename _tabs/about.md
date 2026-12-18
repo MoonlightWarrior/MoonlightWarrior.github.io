@@ -90,6 +90,9 @@ toc: true
       <span class="cv-award-name">2026 Simon Marais Mathematics Competition (Pairs, East Division)</span>
       <span class="cv-award-result">Joint 9th place</span>
     </div>
+  </div>
+  <div class="cv-tl-item">
+    <p class="cv-tl-year">2027</p>
     <div class="cv-award cv-award-ongoing">
       <i class="fas fa-hourglass-half"></i>
       <span class="cv-award-name">진행 중 — 목표: UCPC 본선, ICPC 등</span>
