@@ -20,7 +20,7 @@ const Find=(()=>{
   // a sentence of the text: the one that holds most of the words that are not visible elsewhere in the row; a full sentence goes before a bare heading
   function line(text,ws,lead){
     let best='',top=0;
-    for(const p of text.split('\n')){if(!ws.some(r=>r.test(p)))continue;for(const s of p.split(/(?<=[.?!…)])\s+/)){const n=ws.filter(r=>r.test(s)).length+(s.length>11?.5:0);if(n>top){best=s;top=n}}if(top>ws.length)break}
+    for(const p of text.split('\n')){if(!ws.some(r=>r.test(p)))continue;for(const s of p.replace(/([.?!…)])\s+/g,'$1\n').split('\n')){const n=ws.filter(r=>r.test(s)).length+(s.length>11?.5:0);if(n>top){best=s;top=n}}if(top>ws.length)break}
     best=best.replace(/^[\s\/,|)]+/,'');
     const i=Math.min(...ws.map(r=>best.search(r)).filter(x=>x>=0));
     if(i>lead*1.6){let c=best.lastIndexOf(' ',i-lead*.6);if(c<i-lead*1.4)c=i-lead;best='… '+best.slice(c).trim()} // the hit stays in view on a short line

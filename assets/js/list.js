@@ -153,8 +153,13 @@ function read() {
 }
 addEventListener('popstate', () => { read(); renew(false); });
 
-/* coming back to a list that was filtered or searched: the same rows, then the same place */
-addEventListener('pagehide', () => { keep(); if (cat || query.trim()) history.replaceState({ y: scrollY }, ''); });
+/* coming back to a list that was filtered or searched: the same rows, then the same place. The whole list is left to the browser, which remembers the place by itself */
+addEventListener('pagehide', () => {
+  keep();
+  const cut = cat || query.trim();
+  history.replaceState(cut ? { y: scrollY } : null, '');
+  if (!cut) history.scrollRestoration = 'auto';
+});
 read();
 if (cat || query) {
   const y = history.state && typeof history.state.y === 'number' ? history.state.y : null;
