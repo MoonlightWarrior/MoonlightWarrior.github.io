@@ -1,9 +1,7 @@
-# Course history rendered by _includes/course-grid.html on the About page.
-# Each semester is a column; each course becomes a colored box.
-# `class` controls the color: cs1-level .. cs5-level, mas1-level .. mas6-level,
-# ai5-level / ai7-level, or one of: breadth / science / business.
-# `tbd: true` appends a TBD placeholder under the listed courses (a semester with
-# no courses at all shows TBD on its own).
+# The timetable of the About page: one column per term, one row per field.
+# class puts a course into its row: cs..., mas..., ai..., science, and breadth or business for Humanities.
+# (The level in cs3-level and the like is not shown any more, but it does no harm.)
+# tbd: true writes TBD into the column; a term without courses gets it by itself.
 - term: "Before 2025"
   courses:
     - { code: "CS10001",  name: "프로그래밍의 기초",   class: "cs1-level" }

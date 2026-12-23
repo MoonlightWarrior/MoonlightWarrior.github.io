@@ -1,43 +1,89 @@
-# Chirpy Starter
+# blog.eclipser.dev
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Moonlight_ 블로그. Jekyll로 만들고, `main`에 푸시하면 GitHub Actions(`.github/workflows/pages-deploy.yml`)가 빌드, 링크 검사, 배포까지 한다. 테마 젬은 쓰지 않는다. 화면은 전부 이 저장소 안에 있다.
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## 글 쓰기
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+`_posts/2027-01-05-이름.md` 파일을 만든다. 주소는 `blog.eclipser.dev/이름`이 된다.
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```yaml
+---
+title: 글 제목
+date: 2027-01-05 00:00:00
+categories: [Roadmaps]        # 첫 번째 것이 목록의 카테고리다
+tag: ['2027']
+description: 목록과 링크 미리보기에 나오는 한 줄
+photo:                        # 없어도 된다
+  file: /images/photos/이름.webp
+  alt: 사진에 무엇이 보이는지
+  caption: 사진 아래에 적을 장소   # 없어도 된다
+  position: 50% 40%           # 잘릴 때 꼭 보여야 하는 곳 (가로 세로, 0%는 왼쪽 위)
+published: true               # false면 숨긴다
+---
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+- 숨긴 글을 다시 보이게 하려면 `published: true`로 바꾸면 된다. 보이는 글의 카테고리가 둘 이상이 되면 카테고리 고르는 줄이 저절로 생긴다.
+- 수식은 `$...$`, `$$...$$`로 쓴다. 수식이 있는 글에서만 KaTeX를 불러온다.
+- 날짜 옆의 달은 그날 밤 9시(KST)의 위상을 빌드할 때 계산한 것이다. 따로 할 일은 없다.
+- `drawings: true`를 넣으면 글 속의 그림이 어두운 화면에서도 밝은 판 위에 놓인다. 흰 바탕에 그린 그림에 쓴다.
 
-## Usage
+### 사진 준비
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```shell
+python tools/photo.py ~/Downloads/사진.jpg 이름 "50% 40%"
+```
 
-## Contributing
+`images/photos/`에 큰 사진, 작은 사진 두 장, 링크 미리보기용 사진을 만든다. 촬영 위치 같은 메타데이터는 지워진다. Pillow가 필요하다(`pip install pillow`).
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+### 여러 장 넘겨 보기
 
-## License
+```html
+<div class="slideshow-container">
+  <div class="mySlides">
+    <img src="/images/폴더/1.jpg" alt="사진 설명">
+    <div class="text">사진 아래에 나올 말</div>
+  </div>
+  <div class="mySlides">
+    ...
+  </div>
+</div>
+```
 
-This work is published under [MIT][mit] License.
+버튼, 화살표 키, 밀어서 넘기기는 테마가 붙인다. 글 안에 `<style>`이나 `<script>`를 넣을 필요는 없다. `mySlides` 하나만 따로 쓰면 설명이 붙은 사진 한 장이 된다.
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+## About 고치기
+
+| 무엇 | 어디 |
+|:--|:--|
+| 소개 글, 사진, 군 복무 문장, 프로젝트 | `about.md` |
+| 수상 (이름, 결과, 대회 링크) | `_data/awards.yml` |
+| 시간표 | `_data/courses.yml` |
+| 연락처 | `_data/contact.yml` |
+
+수상 한 줄은 이렇게 더한다.
+
+```yaml
+    - name: "2027 UCPC 본선"
+      result: "10th place"
+      link: https://2027.ucpc.me/
+```
+
+## 내 컴퓨터에서 보기
+
+```shell
+bundle install
+bash tools/run.sh     # http://127.0.0.1:4000, 고치면 바로 바뀐다
+bash tools/test.sh    # 배포할 때와 같은 빌드와 링크 검사
+```
+
+숨긴 글까지 보려면 `bundle exec jekyll serve --unpublished`.
+
+## 구조
+
+- `_layouts`, `_includes`: 페이지 틀. `assets/css`, `assets/js`: 페이지마다 한 파일씩.
+- `_plugins/moon.rb`: 달의 위상. `_plugins/post-body.rb`: 글의 제목 단계, 사진, 코드, 수식, 검색용 본문. `_plugins/files.rb`: 사진 크기와 파일 주소.
+- `sw.min.js`, `app.min.js`: 예전 테마가 방문자 브라우저에 심어 둔 서비스 워커를 지우는 파일. 지우면 예전 방문자에게 옛 화면이 계속 보일 수 있으니 그대로 둔다.
+- `index.html`의 `redirect_from`: 예전에 있던 카테고리, 태그, 보관함 주소.
+- `_includes/footer.html`의 다음 개기월식 날짜는 2029년 1월 1일이 지나면 바꿔야 한다.
+
+글꼴은 IBM Plex Sans KR과 IBM Plex Mono(SIL OFL), 아이콘은 Phosphor(MIT), 수식은 KaTeX(MIT), 달 표면은 NASA SVS CGI Moon Kit이다.
