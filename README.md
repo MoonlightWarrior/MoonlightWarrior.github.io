@@ -9,7 +9,7 @@ Moonlight_ 블로그. Jekyll로 만들고, `main`에 푸시하면 GitHub Actions
 ```yaml
 ---
 title: 글 제목
-date: 2027-01-05 00:00:00
+date: 2027-01-05 00:00:00 +0900   # +0900이 없으면 그날 오전 9시부터 보인다
 categories: [Roadmaps]        # 첫 번째 것이 목록의 카테고리다
 tag: ['2027']
 description: 목록과 링크 미리보기에 나오는 한 줄
