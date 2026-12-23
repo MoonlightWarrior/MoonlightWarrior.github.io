@@ -15,6 +15,8 @@ class PostBody
   LEFTOVER = /mySlides|slideshow|slideIndex|nav-btn|gpa-/.freeze # inline style and script of the old slideshow: the theme does that job
   TOKEN = /formula(\d+)x/.freeze
   BLOCKS = "p, li, h2, h3, h4, h5, td, th, figcaption, pre"
+  FORMULA = /\$([^$]+)\$|\\\((.+?)\\\)|\\\[(.+?)\\\]/.freeze # a hit of the search shows the plain text, so n \geq 8 is kept there as n ≥ 8
+  SIGNS = { "ge" => "≥", "geq" => "≥", "le" => "≤", "leq" => "≤", "ne" => "≠", "neq" => "≠", "times" => "×", "cdot" => "·", "to" => "→", "in" => "∈", "infty" => "∞", "ldots" => "…", "dots" => "…" }.freeze
 
   def initialize(post)
     @post = post
@@ -108,6 +110,10 @@ class PostBody
       inner = old.at_css("code") or next
       language = old["class"][/language-(\S+)/, 1]
       lines = inner.inner_html.delete_suffix("\n").split("\n", -1)
+      while lines.size > 1 && lines.last.gsub(/<[^>]+>/, "").strip.empty? # the last line break may stand inside a tag: that is not one more line
+        closing = lines.pop.strip
+        lines[-1] += closing
+      end
       written = inner.text.split("\n").reject { |line| line.strip.empty? }
       shared = written.map { |line| line[/\A */].size }.min.to_i # an indent that all lines share belongs to the page, not to the program
       lines.map! { |line| line.sub(/\A((?:<[^>]+>)*) {#{shared}}/, '\1') } if shared.positive?
@@ -124,6 +130,7 @@ class PostBody
       own = node.dup
       own.css("ul, ol, p, pre, table").each(&:remove) if node.name == "li"
       line = own.text.gsub(/\s+/, " ").strip
+      line = line.gsub(FORMULA) { $~.captures.compact.first.gsub(/\\([a-z]+)/) { SIGNS[$1] || $& }.strip } unless node.name == "pre"
       line unless line.empty?
     end.join("\n")
   end
