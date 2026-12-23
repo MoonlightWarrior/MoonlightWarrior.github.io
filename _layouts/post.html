@@ -1,0 +1,58 @@
+---
+layout: default
+css: [post]
+js: [moon, site, post, slides]
+preload: [plex-sans-kr/ibm-plex-sans-kr-latin-400-normal, plex-sans-kr/ibm-plex-sans-kr-latin-600-normal]
+photo_sizes: "(max-width: 899px) 100vw, (max-width: 1280px) calc(100vw - 80px), 1200px"
+---
+{%- assign groups = site.posts | group_by_exp: "p", "p.categories.first" -%}
+<article class="wrap post{% if page.photo %} with-photo{% endif %}">
+  {%- if page.photo %}
+  <figure class="hero">
+    <img class="shot" src="{{ page.photo.file }}" srcset="{{ page.photo.file | image_srcset }}" sizes="{{ layout.photo_sizes }}" width="{{ page.photo.file | image_width }}" height="{{ page.photo.file | image_height }}" style="object-position:{{ page.photo.position | default: '50% 50%' }}" alt="{{ page.photo.alt | escape }}" fetchpriority="high">
+    {%- if page.photo.caption %}<figcaption data-verbatim>{{ page.photo.caption | escape }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+  <div class="sheet">
+    <aside>
+      <div class="disc" data-moon="{{ page.date | moon_angle }}">{{ page.date | moon_glyph }}<canvas width="416" height="416" aria-hidden="true"></canvas></div>
+      <p class="phase">{{ page.date | moon_phase }}</p>
+      {%- if page.contents.size > 1 %}
+      <details class="toc" id="toc" open>
+        <summary>목차{% include icons/caret-down.svg %}</summary>
+        <ol data-verbatim>
+          {%- for h in page.contents %}
+          <li class="l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text | escape }}</a></li>
+          {%- endfor %}
+        </ol>
+      </details>
+      <script>if (matchMedia('(max-width:899px)').matches) document.getElementById('toc').open = false</script>
+      {%- endif %}
+    </aside>
+    <div class="col">
+      <header>
+        <p class="meta">{{ page.date | moon_glyph }}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time><a href="/{% if groups.size > 1 %}?c={{ page.categories.first | url_encode }}{% endif %}#posts">{{ page.categories.first | escape }}</a></p>
+        <h1 data-verbatim>{{ page.title | escape }}</h1>
+        <p class="desc" data-verbatim>{{ page.description | strip | escape }}</p>
+      </header>
+      <div class="body" id="body" data-verbatim>
+{{ content }}
+      </div>
+      {%- if page.next or page.previous %}
+      <nav class="near" aria-label="이전 글과 다음 글">
+        {%- if page.next %}
+        <div><span>다음 글</span>{% include row.html post=page.next %}</div>
+        {%- endif %}
+        {%- if page.previous %}
+        <div><span>이전 글</span>{% include row.html post=page.previous %}</div>
+        {%- endif %}
+      </nav>
+      {%- endif %}
+      {%- if page.comments and site.giscus.repo %}
+      <section class="talk needs-js" id="comments" aria-label="댓글" data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}" data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}"></section>
+      {%- endif %}
+    </div>
+  </div>
+</article>
+<template id="i-copy">{% include icons/copy.svg %}{% include icons/check.svg %}</template>
+<template id="i-turn">{% include icons/caret-left.svg %}{% include icons/caret-right.svg %}</template>

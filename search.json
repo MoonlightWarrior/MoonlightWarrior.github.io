@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /search.json
+---
+[{% for post in site.posts %}{% assign labels = post.categories | concat: post.tags | uniq %}
+{"url":{{ post.url | relative_url | jsonify }},"labels":{{ labels | jsonify }},"text":{{ post.plain | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

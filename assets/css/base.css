@@ -1,0 +1,117 @@
+/* Shared by every page: colours, type, the bar at the top, the moons, the footer, print. */
+:root{
+  color-scheme:light;
+  --page:#f8fafb;--sunk:#edf2f5;--ink:#10202a;--ink-2:#3f515b;--ink-3:#586b76;--line:rgb(16 32 42/.15);--rule:#10202a;
+  --accent:#a3195b;--disc:#2f3d46;--lit:#fcfdfd;
+  --plate:#f3f6f8;--photo:none;
+  --sky:#0d1d27;--sky-2:#122734;--day:none;--moon:.74;
+  --r:4px;--ease:cubic-bezier(.22,1,.36,1);--pad:40px;
+  --sans:"Plex KR",system-ui,sans-serif;--mono:"Plex Mono","Plex KR",ui-monospace,monospace}
+/* The dark colours stand here twice: once for the system setting, once for the button. Change both. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --page:#080d12;--sunk:#0f161c;--ink:#e2e8ec;--ink-2:#a9b5bd;--ink-3:#87949d;--line:rgb(205 220 230/.15);--rule:#93a0a9;
+  --accent:#f07db0;--disc:#28323a;--lit:#e6eaed;
+  --plate:#d3dade;--photo:brightness(.93);
+  --sky:#e8eef2;--sky-2:#d3dde4;--day:brightness(.66) saturate(.98) contrast(1.1);--d1:#5a7f9f;--d2:#aab6be;--d3:#92a7b5;--d4:#94abba;--d5:#a3b1ba;--moon:1}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#080d12;--sunk:#0f161c;--ink:#e2e8ec;--ink-2:#a9b5bd;--ink-3:#87949d;--line:rgb(205 220 230/.15);--rule:#93a0a9;
+  --accent:#f07db0;--disc:#28323a;--lit:#e6eaed;
+  --plate:#d3dade;--photo:brightness(.93);
+  --sky:#e8eef2;--sky-2:#d3dde4;--day:brightness(.66) saturate(.98) contrast(1.1);--d1:#5a7f9f;--d2:#aab6be;--d3:#92a7b5;--d4:#94abba;--d5:#a3b1ba;--moon:1}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--page);-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:400 17px/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+main{flex:1 0 auto;outline:none}
+h1,h2,h3,h4,h5,h6,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+h1,h2,h3,h4,h5,h6{font-weight:600;text-wrap:balance}
+ul,ol{list-style:none}
+img,svg,canvas{display:block}
+img{max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color 160ms var(--ease)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+time,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+html:not(.js) .needs-js{display:none}
+.skip{position:absolute;left:var(--pad);top:8px;z-index:2;padding:8px 12px;background:var(--page);color:var(--ink);transform:translateY(-200%)}
+.skip:focus{transform:none}
+.shot{filter:var(--photo)}
+
+/* the bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.bar ul,.bar .tools{display:flex;align-items:center;gap:28px}
+.bar a,.bar button{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;font-size:16px;color:var(--ink-2);transition:color 160ms var(--ease)}
+.bar a:hover,.bar button:hover{color:var(--ink)}
+.bar a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em;text-decoration-color:currentColor}
+.bar .mark{font-size:20px;font-weight:600;color:var(--ink)}
+.theme{width:40px;justify-content:center;margin:0 -10px}
+html:not(.js) .theme{display:none}
+.theme svg{width:20px;height:20px}
+.theme .to-light{display:none}
+:root[data-theme=dark] .theme .to-light{display:block}
+:root[data-theme=dark] .theme .to-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .to-light{display:block}:root:not([data-theme=light]) .theme .to-dark{display:none}}
+
+/* the moon before a date: dark disc, lit part as it stood that night */
+.moon{flex:none;width:24px;height:24px}
+.moon circle{fill:var(--disc)}
+.moon path{fill:var(--lit)}
+/* the large one: the drawing first, the photograph over it as soon as it is there */
+.disc{position:relative;width:208px;height:208px}
+.disc .moon{width:100%;height:100%;transform:scale(1.03)}
+.disc canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.disc.ready canvas{opacity:1}
+.disc.ready .moon{visibility:hidden}
+
+/* one post in a list: moon, date, title and description, and on the front page its photo */
+.row{display:grid;grid-template-columns:24px 64px minmax(0,1fr);column-gap:12px;padding-block:12px;text-decoration:none;align-items:start}
+.row .moon{margin-top:2px}
+.row time{font-size:14px;line-height:28px;color:var(--ink-3)}
+.row strong{display:block;font-size:18px;line-height:28px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:transparent;transition:text-decoration-color 160ms var(--ease)}
+.row small{display:block;font-size:16px;line-height:24px;color:var(--ink-2)}
+.row:hover strong,.row:focus-visible strong{text-decoration-color:currentColor}
+.row:focus-visible{outline-offset:4px}
+
+/* the foot */
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 48px;padding-bottom:32px;font-size:14px;line-height:24px;color:var(--ink-3)}
+.foot::before{content:"";grid-column:1/-1;border-top:1px solid var(--line);margin-bottom:20px}
+.foot time{font-family:inherit}
+.foot .legal{text-align:right}
+.foot .legal:nth-child(1){grid-column:1/-1;text-align:left}
+
+/* from page to page: the moon and the photo of a row grow into those of the post */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(*){animation-timing-function:var(--ease)}
+::view-transition-group(moon),::view-transition-group(photo){animation-duration:420ms}
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+::view-transition-old(photo),::view-transition-new(photo){width:100%;height:100%;object-fit:cover;overflow:clip}
+
+@media (max-width:999px){.foot{display:block}.foot .legal{text-align:left}.foot .moons+.legal{margin-top:8px}}
+@media (max-width:759px){:root{--pad:20px}body{font-size:16px}.bar{height:64px}.bar ul,.bar .tools{gap:20px}}
+@media (max-width:699px){
+  .row{grid-template-columns:44px minmax(0,1fr);grid-template-rows:28px auto}
+  .row .moon{grid-area:1/1}
+  .row time{grid-area:2/1;font-size:13px;line-height:20px}
+  .row .t{grid-area:1/2/3/3}
+  .row strong{font-size:17px}
+  .row small{font-size:15px;line-height:22px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media print{
+  :root:not(#always){color-scheme:light;--page:#fff;--sunk:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--rule:#000;--disc:#333;--lit:#fff;--photo:none}
+  html,body{background:#fff}
+  body{display:block;font-size:10.5pt}
+  .wrap{max-width:none;padding-inline:0}
+  .bar .tools,.skip,.needs-js,.foot .moons{display:none!important}
+  a{text-decoration-color:#888}
+  h1,h2,h3,h4{break-after:avoid}
+  figure,.row,tr{break-inside:avoid}
+}

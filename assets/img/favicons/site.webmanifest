@@ -1,0 +1,14 @@
+{
+  "name": "Moonlight_",
+  "short_name": "Moonlight_",
+  "description": "Mathematics/Coding Blog of Moonlight_.",
+  "lang": "ko",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#080d12",
+  "theme_color": "#080d12",
+  "icons": [
+    { "src": "/assets/img/favicons/favicon-96x96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/assets/img/favicons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

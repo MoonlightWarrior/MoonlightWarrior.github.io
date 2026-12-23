@@ -1,0 +1,14 @@
+<footer class="wrap foot">
+  {%- if page.layout == "home" %}
+  <div class="moons">
+    <p><span class="needs-js">하늘의 달은 오늘 밤의 달, </span>날짜 옆의 달은 그날 밤의 달입니다.</p>
+    <p>대전에서 보이는 다음 개기월식은 <span class="nb"><time datetime="2029-01-01T01:51+09:00">2029년 1월 1일 01:51</time> (KST)</span>입니다.</p>
+  </div>
+  {%- elsif page.layout == "post" %}
+  <div class="moons"><p>날짜 옆의 달은 그날 밤의 달입니다.</p></div>
+  {%- endif %}
+  <div class="legal" lang="en">
+    <p>© {{ site.time | date: "%Y" }} {{ site.title }}. Some rights reserved. Powered by Math and Computer Science.</p>
+    <p>Moon: NASA SVS CGI Moon Kit</p>
+  </div>
+</footer>

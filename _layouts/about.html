@@ -1,0 +1,62 @@
+---
+layout: default
+css: [about]
+js: [site]
+preload: [plex-sans-kr/ibm-plex-sans-kr-latin-400-normal, plex-sans-kr/ibm-plex-sans-kr-latin-600-normal]
+photo_sizes: "(max-width: 899px) 100vw, 264px"
+---
+<div class="wrap about">
+  <div class="intro">
+    <div class="id">
+      <img src="{{ page.avatar }}" width="96" height="96" alt="{{ site.title }} 프로필 그림">
+      <ul lang="en">{% for line in page.facts %}<li>{{ line | escape }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col">
+      <h1 data-verbatim>{{ page.greeting }}</h1>
+      <h2>Introductions</h2>
+      <div class="intros" data-verbatim>
+{{ content }}
+      </div>
+    </div>
+    {%- if page.photo %}
+    <figure class="shore">
+      <img src="{{ page.photo.file }}" srcset="{{ page.photo.file | image_srcset }}" sizes="{{ layout.photo_sizes }}" width="{{ page.photo.file | image_width }}" height="{{ page.photo.file | image_height }}" style="object-position:{{ page.photo.position | default: '50% 50%' }}" alt="{{ page.photo.alt | escape }}" decoding="async">
+      <figcaption lang="en">{{ page.photo.caption | escape }}</figcaption>
+    </figure>
+    {%- endif %}
+  </div>
+  <section class="acad">
+    <h2>Academics</h2>
+    {% include courses.html %}
+    <p class="after" data-verbatim>{{ page.after_courses }}</p>
+  </section>
+  <div class="tail">
+    <section class="aw">
+      <h2>Awards &amp; Achievements</h2>
+      {%- for y in site.data.awards %}
+      <div class="aw-y">
+        <h3>{{ y.year }}</h3>
+        <ul data-verbatim>
+          {%- for a in y.items %}
+          <li><span>{% if a.link %}<a href="{{ a.link }}">{{ a.name | escape }}</a>{% else %}{{ a.name | escape }}{% endif %}</span>{% if a.result %}<b>{{ a.result | escape }}</b>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </section>
+    <div class="side">
+      <section>
+        <h2>Projects / Development &amp; Experience</h2>
+        <p data-verbatim>{{ page.projects }}</p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <ul class="contact">
+          {%- for c in site.data.contact %}
+          <li><span>{{ c.name }}</span><a href="{{ c.link }}">{{ c.text | escape }}</a></li>
+          {%- endfor %}
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

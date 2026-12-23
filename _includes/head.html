@@ -1,0 +1,44 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+{% feed_meta %}
+{% if page.layout == "home" -%}
+{%- assign light = "#2a93d4" -%}{%- assign dark = "#0b3560" -%}
+{%- else -%}
+{%- assign light = "#f8fafb" -%}{%- assign dark = "#080d12" -%}
+{%- endif -%}
+<meta name="theme-color" content="{{ light }}" data-own="{{ light }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{ dark }}" data-own="{{ dark }}" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/img/favicons/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/img/favicons/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/img/favicons/site.webmanifest">
+<script>{% include first.js %}</script>
+{% for weight in layout.preload -%}
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/{{ weight }}.woff2" crossorigin>
+{% endfor -%}
+{% if page.layout == "home" -%}
+<link rel="preload" as="image" href="{{ site.cover.file }}" imagesrcset="{{ site.cover.file | image_srcset }}" imagesizes="{{ layout.cover_sizes }}" fetchpriority="high">
+{% elsif page.photo -%}
+<link rel="preload" as="image" href="{{ page.photo.file }}" imagesrcset="{{ page.photo.file | image_srcset }}" imagesizes="{{ layout.photo_sizes }}" fetchpriority="high">
+{% endif -%}
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | fresh }}">
+{% if page.has_math -%}
+<link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | fresh }}">
+{% endif -%}
+<link rel="stylesheet" href="{{ '/assets/css/base.css' | fresh }}">
+{% for name in layout.css -%}
+{%- assign file = '/assets/css/' | append: name | append: '.css' -%}
+<link rel="stylesheet" href="{{ file | fresh }}">
+{% endfor -%}
+{% if page.has_math -%}
+<script defer src="{{ '/assets/katex/katex.min.js' | fresh }}"></script>
+<script defer src="{{ '/assets/katex/auto-render.min.js' | fresh }}"></script>
+{% endif -%}
+{% for name in layout.js -%}
+{%- assign file = '/assets/js/' | append: name | append: '.js' -%}
+<script defer src="{{ file | fresh }}"></script>
+{% endfor -%}
+{% if jekyll.environment == "production" and site.analytics %}{% include analytics.html %}{% endif %}

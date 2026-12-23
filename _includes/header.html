@@ -1,0 +1,15 @@
+<header class="wrap bar"{% if page.layout == "home" %} data-over-image{% endif %}>
+  <a class="mark" href="/">{{ site.title }}</a>
+  <div class="tools">
+    <nav aria-label="메뉴">
+      <ul>
+        <li><a href="/"{% if page.layout == "home" %} aria-current="page"{% endif %}>Posts</a></li>
+        <li><a href="/about/"{% if page.layout == "about" %} aria-current="page"{% endif %}>About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme" aria-label="밝은 화면과 어두운 화면 전환">
+      <span class="to-dark">{% include icons/moon.svg %}</span>
+      <span class="to-light">{% include icons/sun.svg %}</span>
+    </button>
+  </div>
+</header>

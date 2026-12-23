@@ -1,0 +1,9 @@
+{%- comment -%} One post in a list. include.post, include.photos (show the photo), include.category (show the category at the end of the row) {%- endcomment -%}
+{%- assign p = include.post -%}
+<a class="row" href="{{ p.url | relative_url }}" data-moon="{{ p.date | moon_angle }}">
+  {{ p.date | moon_glyph }}
+  <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%m-%d" }}</time>
+  <span class="t" data-verbatim><strong>{{ p.title | escape }}</strong><small>{{ p.description | strip | escape }}</small></span>
+  {%- if include.category %}<span class="c">{{ p.categories.first | escape }}</span>{% endif -%}
+  {%- if include.photos %}<span class="ph">{% if p.photo %}<img class="shot" src="{{ p.photo.file }}" srcset="{{ p.photo.file | image_srcset }}" sizes="{{ include.sizes }}" width="{{ p.photo.file | image_width }}" height="{{ p.photo.file | image_height }}" style="object-position:{{ p.photo.position | default: '50% 50%' }}" alt="" loading="lazy" decoding="async">{% endif %}</span>{% endif -%}
+</a>

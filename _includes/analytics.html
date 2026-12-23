@@ -1,0 +1,13 @@
+<script>
+/* Google Analytics, only on the real address: a local preview is not a visit. */
+if (location.origin === '{{ site.url }}') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', '{{ site.analytics }}');
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.analytics }}';
+  document.head.append(ga);
+}
+</script>

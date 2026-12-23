@@ -1,0 +1,33 @@
+{%- comment -%} The timetable from _data/courses.yml: one table on a wide window, one list per term on a narrow one. {%- endcomment -%}
+{%- assign fields = "Computer Science:cs,Mathematics:mas,AI:ai,Science:science,Humanities:breadth business" | split: "," -%}
+<table>
+  <colgroup><col class="f">{% for t in site.data.courses %}<col>{% endfor %}</colgroup>
+  <thead><tr><th scope="col"><span class="sr-only">분야</span></th>{% for t in site.data.courses %}<th scope="col">{{ t.term }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {%- for f in fields %}{% assign field = f | split: ":" %}
+    <tr><th scope="row">{{ field[0] }}</th>
+      {%- for t in site.data.courses -%}
+      <td>
+        {%- for c in t.courses %}{% if c.class contains field[1] or field[1] contains c.class %}<p class="co">{{ c.name }}<span>{{ c.code }}</span></p>{% endif %}{% endfor -%}
+        {%- if forloop.parentloop.first %}{% if t.tbd or t.courses == nil or t.courses == empty %}<p class="co tbd">TBD</p>{% endif %}{% endif -%}
+      </td>
+      {%- endfor -%}
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+<div class="terms">
+  {%- for t in site.data.courses %}
+  <section>
+    <h3>{{ t.term }}</h3>
+    <ul>
+      {%- for f in fields %}{% assign field = f | split: ":" %}{% for c in t.courses %}{% if c.class contains field[1] or field[1] contains c.class %}
+      <li>{{ c.name }}<span>{{ c.code }}</span></li>
+      {%- endif %}{% endfor %}{% endfor %}
+      {%- if t.tbd or t.courses == nil or t.courses == empty %}
+      <li class="tbd">TBD</li>
+      {%- endif %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
