@@ -6,40 +6,21 @@ permalink: /:title
 categories: [Roadmaps]
 tag: ['2025']
 description: 올해는 무슨 포스트가 기다리고 있을까요?
-image:
-  path: /images/2025-08-05-roadmap_post/skyjpg.jpg
-  alt: Roadmap for 2025 - Posts
+photo:
+  file: /images/photos/shore-walk.webp
+  alt: 바다를 따라 난 산책로. 물 건너 수평선에 도시의 고층 건물들이 보인다
+  caption: Emeryville, California
+  position: 50% 66%
 comments: true
 math: true
-published: false
+published: true
 lang: ko
 ---
 
 올해가 4달 밖에 남지 않았습니다! ~~망했습니다~~ 나름 블로그를 재정비한 김에 뭔갈 적어보긴 해야겠죠? 
 
-<style>
-.mySlides.active {
-    display: block;
-    opacity: 1;
-    position: relative; /* Add this to make sure the caption is positioned correctly */
-}
-
-.text {
-    color: #f2f2f2;
-    font-size: 15px;
-    padding: 8px 12px;
-    position: absolute;
-    bottom: 8px;
-    left: 0; /* Add this to align the caption to the left */
-    right: 0; /* Add this to align the caption to the right */
-    text-align: center;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-}
-}
-</style>
-<div class="mySlides active">
-    <img src="/images/2025-08-05-roadmap_post/skyjpg.jpg" style="width:100%" alt="푸른하늘">
+<div class="mySlides">
+    <img src="/images/2025-08-05-roadmap_post/skyjpg.jpg" alt="푸른하늘">
     <div class="text">하늘은 맑기만 합니다. 여기 온 6주 동안 비는 한 번도 본 적이 없네요.</div>
 </div>
 

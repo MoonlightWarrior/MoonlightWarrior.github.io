@@ -6,17 +6,16 @@ permalink: /:title
 categories: [Roadmaps]
 tag: ['2026']
 description: 2월에 세운 계획, 반년 뒤인 지금은..?
+photo:
+  file: /images/photos/shore-dusk.webp
+  alt: 구름 낀 하늘로 해가 지는 바닷가. 물결에 빛이 비치고, 앞에는 검은 바위가 있다
+  caption: Emeryville, California
+  position: 50% 28%
 comments: true
 math: true
-published: false
+published: true
 lang: ko
 ---
-
-<!--
-  SCAFFOLD — 채워 넣은 뒤 published: true 로 바꾸면 됩니다.
-  범례: ✅ 달성 / 🔶 진행 중 / ❌ 미달 / 🔁 수정
-  각 항목은 [What's here; 2026](/whatcomes2026) 에서 세운 목표를 그대로 옮겨온 것입니다.
--->
 
 오랜만입니다. 벌써 여름이네요. 2월에 [신년 계획](/whatcomes2026)을 적으면서 "여름방학 중에 progress report를 정리해보겠다"고 했었는데, 약속대로 반년이 지난 지금 얼마나 지켜졌는지 솔직하게 점검해보려 합니다.
 
@@ -30,130 +29,6 @@ lang: ko
 
 - ✅ **봄학기 학점** — 학점 자체는 나쁘지는 않게 받았습니다. 4.09/4.3..
 
-<style>
-.gpa-chart{
-  --gpa-surface: var(--card-bg, #ffffff);
-  --gpa-ink: var(--text-color, #24292f);
-  --gpa-muted: var(--text-muted-color, #6a737d);
-  --gpa-line: var(--border-color, rgba(128,128,128,.24));
-  --gpa-tint: rgba(128,128,128,.05);
-  --gpa-track: rgba(128,128,128,.20);
-  --gpa-gold: #f5b301;
-  --gpa-gold-ink: #4a3600;
-  --gpa-a0: var(--ml-accent, #4f46e5);
-  --gpa-a0-ink: var(--ml-on-accent, #ffffff);
-  --gpa-a0-rgb: var(--ml-accent-rgb, 79,70,229);
-  box-sizing:border-box;
-  max-width:640px;
-  margin:1.6rem auto;
-  padding:1.25rem 1.35rem 1.45rem;
-  border:1px solid var(--gpa-line);
-  border-radius:18px;
-  background:linear-gradient(var(--gpa-tint),var(--gpa-tint)),var(--gpa-surface);
-  color:var(--gpa-ink);
-  font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  line-height:1.4;
-}
-.gpa-chart *{box-sizing:border-box;}
-
-.gpa-chart .gpa-head{
-  display:flex;align-items:center;gap:.45rem;
-  margin:0 0 1.05rem;
-  font-size:.95rem;font-weight:800;letter-spacing:.2px;
-  color:var(--gpa-ink);
-}
-.gpa-chart .gpa-head small{
-  margin-left:auto;font-size:.72rem;font-weight:700;
-  letter-spacing:.4px;color:var(--gpa-muted);
-}
-
-.gpa-chart .gpa-hero{
-  display:flex;flex-wrap:wrap;align-items:center;
-  gap:1.15rem 1.4rem;margin-bottom:1.2rem;
-}
-.gpa-chart .gpa-ring{
-  position:relative;flex:0 0 auto;
-  width:150px;height:150px;border-radius:50%;
-  background:conic-gradient(from 9deg,
-     var(--gpa-gold) 0deg, var(--gpa-a0) 342deg,
-     var(--gpa-track) 342deg 360deg);
-  box-shadow:0 8px 22px rgba(245,179,1,.16), 0 5px 16px rgba(var(--gpa-a0-rgb),.16);
-}
-.gpa-chart .gpa-ring-inner{
-  position:absolute;inset:13px;border-radius:50%;
-  background:linear-gradient(var(--gpa-tint),var(--gpa-tint)),var(--gpa-surface);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-}
-.gpa-chart .gpa-score{
-  font-size:2.2rem;font-weight:800;line-height:1;
-  letter-spacing:-.5px;color:var(--gpa-ink);
-}
-.gpa-chart .gpa-scale{
-  font-size:.85rem;font-weight:600;color:var(--gpa-muted);margin-top:.2rem;
-}
-.gpa-chart .gpa-tag{
-  font-size:.6rem;font-weight:800;letter-spacing:2px;
-  text-transform:uppercase;color:var(--gpa-muted);margin-top:.35rem;
-}
-
-.gpa-chart .gpa-side{flex:1 1 180px;min-width:165px;}
-.gpa-chart .gpa-term{
-  margin:0 0 .25rem;font-size:.98rem;font-weight:800;color:var(--gpa-ink);
-}
-.gpa-chart .gpa-sub{
-  margin:0 0 .85rem;font-size:.85rem;color:var(--gpa-muted);
-}
-.gpa-chart .gpa-legend{list-style:none;margin:0;padding:0;
-  display:flex;flex-direction:column;gap:.42rem;}
-.gpa-chart .gpa-legend li{
-  display:flex;align-items:center;gap:.5rem;
-  font-size:.82rem;font-weight:600;color:var(--gpa-ink);
-}
-.gpa-chart .gpa-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;}
-.gpa-chart .gpa-dot-ap{background:var(--gpa-gold);}
-.gpa-chart .gpa-dot-a0{background:var(--gpa-a0);}
-
-.gpa-chart .gpa-grid{
-  display:grid;gap:.6rem;
-  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
-}
-.gpa-chart .gpa-card{
-  position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  padding:.62rem .7rem .62rem .85rem;
-  border-radius:12px;border:1px solid var(--gpa-line);
-  transition:transform .16s ease, box-shadow .16s ease;
-}
-.gpa-chart .gpa-card::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-}
-.gpa-chart .gpa-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(var(--gpa-a0-rgb),.18);}
-.gpa-chart .gpa-card-ap{background:rgba(245,179,1,.12);border-color:rgba(245,179,1,.36);}
-.gpa-chart .gpa-card-ap::before{background:var(--gpa-gold);}
-.gpa-chart .gpa-card-a0{background:rgba(var(--gpa-a0-rgb),.10);border-color:rgba(var(--gpa-a0-rgb),.32);}
-.gpa-chart .gpa-card-a0::before{background:var(--gpa-a0);}
-.gpa-chart .gpa-course{
-  font-size:.86rem;font-weight:600;color:var(--gpa-ink);word-break:keep-all;
-}
-.gpa-chart .gpa-grade{
-  flex:0 0 auto;font-size:.8rem;font-weight:800;letter-spacing:.3px;
-  line-height:1.2;white-space:nowrap;padding:.17rem .52rem;border-radius:999px;
-}
-.gpa-chart .gpa-grade-ap{background:var(--gpa-gold);color:var(--gpa-gold-ink);}
-.gpa-chart .gpa-grade-a0{background:var(--gpa-a0);color:var(--gpa-a0-ink);}
-
-@media (prefers-reduced-motion:no-preference){
-  .gpa-chart .gpa-card{animation:gpa-rise .5s cubic-bezier(.22,1,.36,1) both;}
-  .gpa-chart .gpa-card:nth-child(1){animation-delay:.04s}
-  .gpa-chart .gpa-card:nth-child(2){animation-delay:.10s}
-  .gpa-chart .gpa-card:nth-child(3){animation-delay:.16s}
-  .gpa-chart .gpa-card:nth-child(4){animation-delay:.22s}
-  .gpa-chart .gpa-card:nth-child(5){animation-delay:.28s}
-  .gpa-chart .gpa-card:nth-child(6){animation-delay:.34s}
-}
-@keyframes gpa-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-</style>
 <div class="gpa-chart">
   <div class="gpa-head">🎓 2026 봄학기 성적표 <small>KAIST · 4.3 만점</small></div>
 

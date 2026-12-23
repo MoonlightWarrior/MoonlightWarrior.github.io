@@ -7,7 +7,7 @@ categories: [Announcements]
 tag: ['2026']
 description: 블로그 재정비 중입니다.
 comments: false
-published: true
+published: false
 lang: ko
 ---
 
